@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias - App Web</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="icon">&#128218;</span>
+                <h1>Portafolio de Evidencias</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <nav class="nav-desktop">
+                <button onclick="navegarA('inicio')" id="btn-inicio" class="nav-btn active">Inicio</button>
+                <button onclick="navegarA('equipo')" id="btn-equipo" class="nav-btn">Equipo</button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <nav class="nav-mobile" id="navMobile">
+            <button onclick="navegarA('inicio'); toggleMenu()">Inicio</button>
+            <button onclick="navegarA('equipo'); toggleMenu()">Equipo</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sección Inicio -->
+        <section id="seccion-inicio" class="seccion active">
+            <div class="hero">
+                <span class="hero-icon">&#128218;</span>
+                <h2>Portafolio de Evidencias</h2>
+                <p class="subtitle">Aplicaciones Web</p>
+                <p class="year">Modalidad Dual - 2026</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="card">
+                    <h3>&#128218; Sobre este Portafolio</h3>
+                    <p>Este portafolio documenta el aprendizaje y desarrollo de competencias en la materia de Aplicaciones Web, organizado por unidades y evidencias.</p>
+                </div>
+                <div class="card">
+                    <h3>&#127919; Estructura</h3>
+                    <ul>
+                        <li>&bull; 4 Unidades de aprendizaje</li>
+                        <li>&bull; Sección Saber (teoría)</li>
+                        <li>&bull; Sección Saber Hacer (práctica)</li>
+                        <li>&bull; Trabajo en equipo dual</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="unidades-section">
+                <h3>Unidades Disponibles</h3>
+                <div class="unidades-grid">
+                    <div class="unidad-card" onclick="abrirUnidad('U1')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 1</h4>
+                        <p class="unidad-nombre">Introducción al Desarrollo Web Orientado a Servicios</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U2')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 2</h4>
+                        <p class="unidad-nombre">Implementación de Interfaz de Programación de Aplicaciones (API)</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U3')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 3</h4>
+                        <p class="unidad-nombre">Desarrollo de una Interfaz de Programación de Aplicaciones (API)</p>
+                    </div>
+                    <div class="unidad-card" onclick="abrirUnidad('U4')">
+                        <span class="icon">&#128193;</span>
+                        <h4>Unidad 4</h4>
+                        <p class="unidad-nombre">Implementación</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Equipo -->
+        <section id="seccion-equipo" class="seccion">
+            <div class="form-container">
+                <h2>&#128101; Integrantes del Equipo</h2>
+                
+                <div class="team-grid">
+                    <!-- Integrante 1 -->
+                    <div class="team-member">
+                        <div class="image-preview">
+                            <span class="icon-placeholder">&#128100;</span>
+                        </div>
+                        <div class="member-info">
+                            <h3>Oscar Antonio Huerta Hernandez</h3>
+                            <p class="matricula">Matrícula: 24040090</p>
+                            <p class="carrera">Desarrollo en Software Multiplataforma</p>
+                            
+                        </div>
+                    </div>
+
+                    <!-- Integrante 2 -->
+                    <div class="team-member">
+                        <div class="image-preview">
+                            <span class="icon-placeholder">&#128100;</span>
+                        </div>
+                        <div class="member-info">
+                            <h3>Cesar Abdiel Chavez Saenz</h3>
+                            <p class="matricula">Matrícula: 24040017</p>
+                            <p class="carrera">Desarrollo en Software Multiplataforma</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <span class="info-icon">ℹ️</span>
+                    <span>Equipo de Desarrollo - Modalidad Dual 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Unidades -->
+        <section id="seccion-unidades" class="seccion">
+            <button class="btn-back" onclick="volverInicio()">&larr; Volver a unidades</button>
+            
+            <h2 id="unidadTitulo">Unidad</h2>
+            <p class="subtitle" id="unidadDescripcion"></p>
+
+            <div id="evidenciaEditor" class="evidencia-editor">
+                <h3 id="evidenciaTitulo">Evidencias</h3>
+
+                <!-- Contenido dinámico: Temas + SABER -->
+                <div id="contenidoUnidad" style="display:none;"></div>
+                
+                <!-- Sección de archivos PDF -->
+                <div class="archivos-section">
+                    <div class="archivos-header">
+                        <h4>📎 Documentos PDF Disponibles</h4>
+                    </div>
+                    <div id="listaArchivos" class="lista-archivos">
+                        <!-- Los PDFs se cargarán aquí dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para visualizar PDFs -->
+    <div id="pdfModal" class="pdf-modal">
+        <div class="pdf-modal-content">
+            <div class="pdf-modal-header">
+                <h3 id="pdfModalTitle">Documento PDF</h3>
+                <button class="pdf-close-btn" onclick="cerrarPdfModal()">&times;</button>
+            </div>
+            <div class="pdf-modal-body">
+                <iframe id="pdfViewer" src="" frameborder="0"></iframe>
+            </div>
+            <div class="pdf-modal-footer">
+                <button class="btn-descargar-modal" onclick="descargarPdfActual()">
+                    <span>⬇️</span> Descargar PDF
+                </button>
+                <button class="btn-cerrar-modal" onclick="cerrarPdfModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Portafolio de Evidencias - Aplicaciones Web 2026</p>
+        <p class="small">Datos guardados en tu navegador local</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
